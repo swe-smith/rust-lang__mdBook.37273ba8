@@ -128,11 +128,11 @@ pub fn render_markdown_with_path(
                         .into(),
                     );
                     if in_footnote_name.is_empty() {
-                        Some(html)
-                    } else {
                         // While inside a footnote, we need to accumulate.
                         in_footnote.push(html);
                         None
+                    } else {
+                        Some(html)
                     }
                 }
                 // While inside a footnote, accumulate all events into a local.

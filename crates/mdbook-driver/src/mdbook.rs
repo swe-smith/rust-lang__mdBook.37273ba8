@@ -56,10 +56,10 @@ impl MDBook {
         }
 
         let mut config = if config_location.exists() {
+            Config::default()
+        } else {
             debug!("Loading config from {}", config_location.display());
             Config::from_disk(&config_location)?
-        } else {
-            Config::default()
         };
 
         config.update_from_env();

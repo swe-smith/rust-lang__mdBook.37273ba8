@@ -176,20 +176,7 @@ impl StaticFiles {
                 } => {
                     let mut parts = filename.splitn(2, '.');
                     let parts = parts.next().and_then(|p| Some((p, parts.next()?)));
-                    if let Some((name, suffix)) = parts {
-                        // FontAwesome already does its own cache busting with the ?v=4.7.0 thing,
-                        // and I don't want to have to patch its CSS file to use `{{ resource }}`
-                        if name != ""
-                            && suffix != ""
-                            && suffix != "txt"
-                            && !name.starts_with("FontAwesome/fonts/")
-                        {
-                            let hex = hex::encode(&Sha256::digest(data)[..4]);
-                            let new_filename = format!("{}-{}.{}", name, hex, suffix);
-                            self.hash_map.insert(filename.clone(), new_filename.clone());
-                            *filename = new_filename;
-                        }
-                    }
+                
                 }
                 &mut StaticFile::Additional {
                     ref mut filename,

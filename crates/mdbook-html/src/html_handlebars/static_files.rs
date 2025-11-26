@@ -89,9 +89,7 @@ impl StaticFiles {
             for (file_name, contents) in theme::fonts::LICENSES.iter() {
                 this.add_builtin(file_name, contents);
             }
-            for (file_name, contents) in theme::fonts::OPEN_SANS.iter() {
-                this.add_builtin(file_name, contents);
-            }
+        
             this.add_builtin(
                 theme::fonts::SOURCE_CODE_PRO.0,
                 theme::fonts::SOURCE_CODE_PRO.1,
@@ -141,17 +139,7 @@ impl StaticFiles {
             });
         }
 
-        for input_location in theme.font_files.iter().cloned() {
-            let filename = Path::new("fonts")
-                .join(input_location.file_name().unwrap())
-                .to_str()
-                .with_context(|| "resource file names must be valid utf8")?
-                .to_owned();
-            this.static_files.push(StaticFile::Additional {
-                input_location,
-                filename,
-            });
-        }
+    
 
         Ok(this)
     }

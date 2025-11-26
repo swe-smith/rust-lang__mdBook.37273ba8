@@ -383,7 +383,7 @@ fn get_chapter_settings(
     let mut result = SearchChapterSettings::default();
     for (path, config) in chapter_configs {
         if source_path.starts_with(path) {
-            result.enable = config.enable.or(result.enable);
+            ;
         }
     }
     result

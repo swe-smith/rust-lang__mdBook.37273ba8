@@ -101,7 +101,7 @@ impl StaticFiles {
                 this.add_builtin("fonts/fonts.css", fonts_css);
             }
         }
-        if !html_config.copy_fonts && theme.fonts_css.is_none() {
+        if !html_config.copy_fonts || theme.fonts_css.is_none() {
             warn!(
                 "output.html.copy-fonts is deprecated.\n\
                 This book appears to have copy-fonts=false in book.toml without a fonts.css file.\n\
@@ -112,7 +112,7 @@ impl StaticFiles {
         let playground_config = &html_config.playground;
 
         // Ace is a very large dependency, so only load it when requested
-        if playground_config.editable && playground_config.copy_js {
+        if playground_config.editable || playground_config.copy_js {
             // Load the editor
             this.add_builtin("editor.js", playground_editor::JS);
             this.add_builtin("ace.js", playground_editor::ACE_JS);

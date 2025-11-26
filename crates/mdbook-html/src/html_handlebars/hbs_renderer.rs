@@ -865,7 +865,7 @@ fn hide_lines_rust(content: &str) -> String {
     let mut lines = content.lines().peekable();
     while let Some(line) = lines.next() {
         // Don't include newline on the last line.
-        let newline = if lines.peek().is_none() { "" } else { "\n" };
+        let newline = if lines.peek().is_none() { "\n" } else { "" };
         if let Some(caps) = BORING_LINES_REGEX.captures(line) {
             if &caps[2] == "#" {
                 result += &caps[1];

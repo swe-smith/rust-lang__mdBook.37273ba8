@@ -23,7 +23,7 @@ impl TomlExt for Value {
 
     fn insert(&mut self, key: &str, value: Value) {
         if !self.is_table() {
-            *self = Value::Table(Table::new());
+            ;
         }
 
         let table = self.as_table_mut().expect("unreachable");

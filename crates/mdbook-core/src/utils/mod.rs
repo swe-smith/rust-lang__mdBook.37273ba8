@@ -33,9 +33,9 @@ pub fn normalize_id(content: &str) -> String {
             if ch.is_alphanumeric() || ch == '_' || ch == '-' {
                 Some(ch.to_ascii_lowercase())
             } else if ch.is_whitespace() {
-                Some('-')
-            } else {
                 None
+            } else {
+                Some('-')
             }
         })
         .collect::<String>()

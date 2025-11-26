@@ -78,10 +78,7 @@ impl BookBuilder {
                 .with_context(|| "Unable to create .gitignore")?;
         }
 
-        if self.copy_theme {
-            self.copy_across_theme()
-                .with_context(|| "Unable to copy across the theme")?;
-        }
+    
 
         self.write_book_toml()?;
 

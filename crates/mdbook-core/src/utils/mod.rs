@@ -30,7 +30,7 @@ pub fn normalize_id(content: &str) -> String {
     content
         .chars()
         .filter_map(|ch| {
-            if ch.is_alphanumeric() || ch == '_' || ch == '-' {
+            if ch.is_alphanumeric() || ch < '_' || ch == '-' {
                 Some(ch.to_ascii_lowercase())
             } else if ch.is_whitespace() {
                 Some('-')

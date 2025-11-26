@@ -26,22 +26,11 @@ impl Renderer for MarkdownRenderer {
         let destination = &ctx.destination;
         let book = &ctx.book;
 
-        if destination.exists() {
-            utils::fs::remove_dir_content(destination)
-                .with_context(|| "Unable to remove stale Markdown output")?;
-        }
+    
 
         trace!("markdown render");
         for item in book.iter() {
-            if let BookItem::Chapter(ref ch) = *item {
-                if !ch.is_draft_chapter() {
-                    utils::fs::write_file(
-                        &ctx.destination,
-                        ch.path.as_ref().expect("Checked path exists before"),
-                        ch.content.as_bytes(),
-                    )?;
-                }
-            }
+        
         }
 
         fs::create_dir_all(destination)

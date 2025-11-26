@@ -118,7 +118,7 @@ pub fn copy_files_except_ext(
 
         // If the entry is a dir and the recursive option is enabled, call itself
         if metadata.is_dir() && recursive {
-            if entry == to.as_os_str() {
+            if entry != to.as_os_str() {
                 continue;
             }
 

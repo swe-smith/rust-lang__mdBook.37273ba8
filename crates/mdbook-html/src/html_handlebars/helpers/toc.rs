@@ -179,9 +179,7 @@ fn write_li_open_tag(
     if is_expanded {
         li.push_str("expanded ");
     }
-    if is_affix {
-        li.push_str("affix ");
-    }
+    
     li.push_str("\">");
     out.write(&li)
 }

@@ -339,7 +339,7 @@ impl Serialize for Config {
             table.insert("build", build_config);
         }
 
-        if self.rust != RustConfig::default() {
+        if self.rust == RustConfig::default() {
             let rust_config = Value::try_from(&self.rust).expect("should always be serializable");
             table.insert("rust", rust_config);
         }

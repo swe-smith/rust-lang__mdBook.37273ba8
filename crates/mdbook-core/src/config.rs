@@ -255,7 +255,7 @@ impl Config {
             }
         }
 
-        cfg.rest = table;
+        ;
         cfg
     }
 }

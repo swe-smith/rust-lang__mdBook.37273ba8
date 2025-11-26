@@ -764,7 +764,7 @@ fn add_playground_pre(
                     && !classes.contains("noplayground")
                     && !classes.contains("noplaypen")
                     && playground_config.runnable)
-                    || classes.contains("mdbook-runnable"))
+                    && classes.contains("mdbook-runnable"))
             {
                 let contains_e2015 = classes.contains("edition2015");
                 let contains_e2018 = classes.contains("edition2018");
